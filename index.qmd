@@ -1,0 +1,247 @@
+---
+title: "Control de Vectores del Estado de San Luis Potosí | 2025"
+format: 
+  dashboard:
+    img: logo.png
+    theme: custom.scss
+---
+
+```{r setup_24_san_luis_potosi}
+library(sf)
+library(magrittr)
+mapview::mapviewOptions(default = TRUE,
+                        basemaps.color.shuffle = FALSE)
+if(as.vector(Sys.info()["sysname"]) == "Darwin"){
+load("~/CAPACITACION R/geocodificacion_dengue_sinave_edo24/3.geocoded_data/dengue_edo24_2025.RData")
+} else if(as.vector(Sys.info()["sysname"]) == "Windows"){
+   load("C:\\Users\\erick\\Documents\\CAPACITACION R\\geocodificacion_dengue_sinave_edo24\\3.geocoded_data\\dengue_edo24_2025.RData")
+} else if(as.vector(Sys.info()["sysname"]) == "Linux"){
+    load("/home/erick/Documents/CAPACITACION R/geocodificacion_dengue_sinave_edo24/3.geocoded_data/denmex_2025.RData")
+}
+```
+
+# [**Cadenas de Transmisión**]{style="font-size:12pt"}
+
+::: panel-tabset
+### [**Ciudad Valles**]{style="color:#990000"}
+
+```{r}
+denhotspots::transmission_chains_map(geocoded_dataset = z,
+                                     cve_edo = "24",
+                                     locality = "Ciudad Valles",
+                                     dengue_cases = "Probable")
+```
+
+### [**Ebano**]{style="color:#990000"}
+
+```{r}
+
+```
+
+### [**Tamuín**]{style="color:#990000"}
+
+```{r}
+denhotspots::transmission_chains_map(geocoded_dataset = z,
+                                     cve_edo = "24",
+                                     locality = "Tamuin",
+                                     dengue_cases = "Probable")
+```
+
+### [**El Naranjo**]{style="color:#990000"}
+
+```{r}
+denhotspots::transmission_chains_map(geocoded_dataset = z,
+                                     cve_edo = "24",
+                                     locality = "El Naranjo",
+                                     dengue_cases = "Probable")
+```
+
+### [**Tamazunchale**]{style="color:#990000"}
+
+```{r}
+denhotspots::transmission_chains_map(geocoded_dataset = z,
+                                     cve_edo = "24",
+                                     locality = "Tamazunchale",
+                                     dengue_cases = "Probable")
+```
+
+### [**Axtla de Terrazas**]{style="color:#990000"}
+
+```{r}
+```
+
+### [**Rioverde - Ciudad Fernandez**]{style="color:#990000"}
+
+```{r}
+denhotspots::transmission_chains_map(geocoded_dataset = z,
+                                     cve_edo = "24",
+                                     locality = c("Rioverde","Ciudad Fernandez"),
+                                     dengue_cases = "Probable")
+```
+
+### [**San Luis Potosí - Soledad de Garciano Sanchez**]{style="color:#990000"}
+
+```{r}
+denhotspots::transmission_chains_map(geocoded_dataset = z,
+                                     cve_edo = "24",
+                                     locality = c("San Luis Potosí","SOLEDAD DE GRACIANO SANCHEZ"),
+                                     dengue_cases = "Probable")
+```
+:::
+
+# [**Mapas de Calor**]{style="font-size:8pt"}
+
+::: panel-tabset
+### [**Ciudad Valles**]{style="color:#990000"}
+
+```{r}
+densnv::mp_heatmap(geocoded_dataset = z,
+                   cve_edo = "24",
+                   locality = "Ciudad Valles",
+                   status_caso = c(1, 2),
+                   week = c(40:53),
+                   kernel = 500,
+                   zoom = NULL,
+                   map_type = NULL,
+                   alpha = 0.6,
+                   static = FALSE,
+                    save = FALSE,
+                   palette = viridis::turbo)
+```
+
+### [**Ebano**]{style="color:#990000"}
+
+```{r}
+densnv::mp_heatmap(geocoded_dataset = z,
+                   cve_edo = "24",
+                   locality = "Ebano",
+                   status_caso = c(1, 2),
+                   week = c(1:53),
+                   kernel = 500,
+                   zoom = NULL,
+                   map_type = NULL,
+                   alpha = 0.6,
+                   static = FALSE,
+                    save = FALSE,
+                   palette = viridis::turbo)
+```
+
+### [**Tamuín**]{style="color:#990000"}
+
+```{r}
+densnv::mp_heatmap(geocoded_dataset = z,
+                   cve_edo = "24",
+                   locality = "Tamuin",
+                   status_caso = c(1, 2),
+                   week = c(40:53),
+                   kernel = 500,
+                   zoom = NULL,
+                   map_type = NULL,
+                   alpha = 0.6,
+                   static = FALSE,
+                    save = FALSE,
+                   palette = viridis::turbo)
+```
+
+### [**El Naranjo**]{style="color:#990000"}
+
+```{r}
+densnv::mp_heatmap(geocoded_dataset = z,
+                   cve_edo = "24",
+                   locality = "El Naranjo",
+                   status_caso = c(1, 2),
+                   week = c(40:53),
+                   kernel = 500,
+                   zoom = NULL,
+                   map_type = NULL,
+                   alpha = 0.6,
+                   static = FALSE,
+                    save = FALSE,
+                   palette = viridis::turbo)
+```
+
+### [**Tamazunchale**]{style="color:#990000"}
+
+```{r}
+densnv::mp_heatmap(geocoded_dataset = z,
+                   cve_edo = "24",
+                   locality = "Tamazunchale",
+                   status_caso = c(1, 2),
+                   week = c(40:53),
+                   kernel = 500,
+                   zoom = NULL,
+                   map_type = NULL,
+                   alpha = 0.6,
+                   static = FALSE,
+                    save = FALSE,
+                   palette = viridis::turbo)
+```
+
+### [**Matlapa**]{style="color:#990000"}
+
+```{r}
+densnv::mp_heatmap(geocoded_dataset = z,
+                   cve_edo = "24",
+                   locality = "Matlapa",
+                   status_caso = c(1, 2),
+                   week = c(1:53),
+                   kernel = 500,
+                   zoom = NULL,
+                   map_type = NULL,
+                   alpha = 0.6,
+                   static = FALSE,
+                    save = FALSE,
+                   palette = viridis::turbo)
+```
+
+### [**Axtla de Terrazas**]{style="color:#990000"}
+
+```{r}
+densnv::mp_heatmap(geocoded_dataset = z,
+                   cve_edo = "24",
+                   locality = "Axtla de Terrazas",
+                   status_caso = c(1, 2),
+                   week = c(1:53),
+                   kernel = 500,
+                   zoom = NULL,
+                   map_type = NULL,
+                   alpha = 0.6,
+                   static = FALSE,
+                    save = FALSE,
+                   palette = viridis::turbo)
+```
+
+### [**Rioverde - Ciudad Fernandez**]{style="color:#990000"}
+
+```{r}
+densnv::mp_heatmap(geocoded_dataset = z,
+                   cve_edo = "24",
+                   locality = c("Rioverde","Ciudad Fernandez"),
+                   status_caso = c(1, 2),
+                   week = c(40:53),
+                   kernel = 500,
+                   zoom = NULL,
+                   map_type = NULL,
+                   alpha = 0.6,
+                   static = FALSE,
+                    save = FALSE,
+                   palette = viridis::turbo)
+```
+
+### [**San Luis Potosí - Soledad de Garciano Sanchez**]{style="color:#990000"}
+
+```{r}
+densnv::mp_heatmap(geocoded_dataset = z,
+                   cve_edo = "24",
+                   locality = c("San Luis Potosí","SOLEDAD DE GRACIANO SANCHEZ"),
+                   status_caso = c(1, 2),
+                   week = c(40:53),
+                   kernel = 100,
+                   zoom = NULL,
+                   map_type = NULL,
+                   alpha = 0.6,
+                   static = FALSE,
+                    save = FALSE,
+                   palette = viridis::turbo)
+```
+:::
